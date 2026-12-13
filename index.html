@@ -31,7 +31,7 @@ a{color:var(--accent)}
 <body>
 <main>
 <h1>Claude 利用制限リセット確認</h1>
-<p class="lead">セッション(5時間)と週間制限のリセットまでの残り時間を表示します。</p>
+<p class="lead">セッション(5時間)と週間制限のリセットまでの残り時間を表示します。<span id="auto"></span></p>
 
 <details class="card">
 <summary>使い方</summary>
@@ -43,7 +43,7 @@ a{color:var(--accent)}
 </details>
 
 <section class="card">
-<h2>セッション制限(5時間)</h2>
+<h2>セッション制限(5時間) <span class="sub" id="sPct"></span></h2>
 <div class="big" id="sCount">--:--:--</div>
 <div class="sub" id="sInfo">最初のメッセージを送った時刻を記録してください。</div>
 <div class="bar"><div id="sBar"></div></div>
@@ -56,7 +56,7 @@ a{color:var(--accent)}
 </section>
 
 <section class="card">
-<h2>週間制限</h2>
+<h2>週間制限 <span class="sub" id="wPct"></span></h2>
 <div class="big" id="wCount">--日 --:--:--</div>
 <div class="sub" id="wInfo">リセットの曜日と時刻を設定してください(claude.aiの設定 > 使用状況で確認できます)。</div>
 <div class="bar"><div id="wBar"></div></div>
@@ -93,15 +93,21 @@ function nextWeekly(now){
   if(d.getTime()<=now)d.setDate(d.getDate()+7);
   return d.getTime();
 }
+let A=null;
+fetch('usage.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{A=j;if(j)$('auto').textContent=` 自動取得: ${fmt(new Date(j.updated_at*1000))} 時点`;tick()}).catch(()=>{});
 function tick(){
-  const now=Date.now(), st=+ld('start');
+  const now=Date.now();
+  const af=A&&A.five_hour&&A.five_hour.resets_at*1000>now?A.five_hour:null, aw=A&&A.seven_day&&A.seven_day.resets_at*1000>now?A.seven_day:null;
+  $('sPct').textContent=af?`使用 ${Math.round(af.used_percentage)}%`:'';
+  $('wPct').textContent=aw?`使用 ${Math.round(aw.used_percentage)}%`:'';
+  const st=af?af.resets_at*1000-S5:+ld('start');
   if(st){
     const end=st+S5, left=end-now;
     if(left>0){$('sCount').textContent=hms(left);$('sInfo').textContent=`開始 ${fmt(new Date(st))} → リセット ${fmt(new Date(end))}`;$('sBar').style.width=(100*(1-left/S5))+'%'}
     else{$('sCount').textContent='リセット済み';$('sInfo').textContent=`${fmt(new Date(end))} にリセットされました。次に使い始めたら記録してください。`;$('sBar').style.width='100%'}
   }else{$('sCount').textContent='--:--:--';$('sInfo').textContent='最初のメッセージを送った時刻を記録してください。';$('sBar').style.width='0'}
-  if(ld('wday')!=null){
-    const end=nextWeekly(now), left=end-now, d=Math.floor(left/86400e3);
+  if(aw||ld('wday')!=null){
+    const end=aw?aw.resets_at*1000:nextWeekly(now), left=end-now, d=Math.floor(left/86400e3);
     $('wCount').textContent=`${d}日 ${hms(left%86400e3)}`;
     $('wInfo').textContent=`次のリセット ${fmt(new Date(end))}`;
     $('wBar').style.width=(100*(1-left/W7))+'%';
