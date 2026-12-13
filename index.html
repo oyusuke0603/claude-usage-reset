@@ -9,17 +9,20 @@
 @media(prefers-color-scheme:dark){:root{--bg:#1f1e1b;--card:#2a2926;--text:#f0eee6;--sub:#a8a498;--accent:#e08a67;--line:#3d3b36}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
-main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:1.4rem;margin:0 0 4px}
-.lead{color:var(--sub);font-size:.9rem;margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-h2{font-size:1rem;margin:0 0 10px}
-.big{font-size:2.2rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-button,select,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+html,body{height:100%}
+main{max-width:640px;margin:0 auto;padding:12px 16px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:10px}
+h1{font-size:1.15rem;margin:0}
+.lead{color:var(--sub);font-size:.8rem;margin:0;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
+h2{font-size:.9rem;margin:0 0 4px}
+details summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.big{font-size:1.9rem;line-height:1.2;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+button,select,input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 button{cursor:pointer}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.sub{color:var(--sub);font-size:.85rem}
+.sub{color:var(--sub);font-size:.8rem;line-height:1.4}
+.foot{margin:0;text-align:center}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
 .bar>div{height:100%;background:var(--accent);width:0}
 a{color:var(--accent)}
@@ -28,16 +31,16 @@ a{color:var(--accent)}
 <body>
 <main>
 <h1>Claude 利用制限リセット確認</h1>
-<p class="lead">セッション(5時間)と週間制限のリセットまでの残り時間を表示します。入力はこのブラウザ内にだけ保存されます。</p>
+<p class="lead">セッション(5時間)と週間制限のリセットまでの残り時間を表示します。</p>
 
-<section class="card">
-<h2>使い方</h2>
-<ol class="sub" style="margin:0;padding-left:1.2em">
+<details class="card">
+<summary>使い方</summary>
+<ol class="sub" style="margin:6px 0 0;padding-left:1.2em">
 <li>Claudeで最初のメッセージを送ったら「今、使い始めた」を押します。そこから5時間後がセッションのリセット目安です。</li>
 <li>週間制限は、claude.aiの設定 &gt; 使用状況に出るリセット日時を曜日と時刻で保存します。</li>
 <li>入力はお使いのブラウザ内だけに保存され、外部には送信されません。</li>
 </ol>
-</section>
+</details>
 
 <section class="card">
 <h2>セッション制限(5時間)</h2>
@@ -64,8 +67,8 @@ a{color:var(--accent)}
 </div>
 </section>
 
-<p class="sub">公式の使用状況: <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">claude.ai/settings/usage</a>。このサイトは手入力した時刻からの目安表示で、実際の残量は公式画面が正です。</p>
-<p class="sub">作者: 小川祐介 / <a href="https://oyusuke0603.github.io/links/" target="_blank" rel="noopener">リンク集</a></p>
+<p class="sub foot">公式の使用状況: <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">claude.ai/settings/usage</a>。このサイトは手入力した時刻からの目安表示で、実際の残量は公式画面が正です。</p>
+<p class="sub foot">作者: 小川祐介 / <a href="https://oyusuke0603.github.io/links/" target="_blank" rel="noopener">リンク集</a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
