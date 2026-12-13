@@ -5,70 +5,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude 利用制限リセット確認</title>
 <style>
-:root{--bg:#faf9f5;--card:#fff;--text:#2b2a27;--sub:#6b675f;--accent:#c96442;--line:#e5e2d9}
-@media(prefers-color-scheme:dark){:root{--bg:#1f1e1b;--card:#2a2926;--text:#f0eee6;--sub:#a8a498;--accent:#e08a67;--line:#3d3b36}}
+:root{--bg:#181818;--card:#1f1f1f;--text:#cccccc;--sub:#8b8b8b;--bright:#fff;--line:#2b2b2b;--track:#3a3a3a;--ok:#9a9a9a;--warn:#e07a5f;--link:#3794ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
 html,body{height:100%}
-main{max-width:640px;margin:0 auto;padding:12px 16px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:10px}
-h1{font-size:1.15rem;margin:0}
-.lead{color:var(--sub);font-size:.8rem;margin:0;line-height:1.4}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
-h2{font-size:.9rem;margin:0 0 4px}
-details summary{cursor:pointer;font-weight:600;font-size:.9rem}
-.big{font-size:1.9rem;line-height:1.2;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-button,select,input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI","Yu Gothic",sans-serif;font-size:14px}
+main{max-width:420px;margin:0 auto;padding:12px 16px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.head{font-size:11px;letter-spacing:.08em;color:var(--sub);text-transform:uppercase;display:flex;justify-content:space-between}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.item+.item{margin-top:18px}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--bright)}
+.top b{font-weight:500;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--track);border-radius:3px;overflow:hidden;margin:8px 0 6px}
+.bar>div{height:100%;width:0;background:var(--ok);transition:width .4s}
+.bar>div.warn{background:var(--warn)}
+.sub{color:var(--sub);font-size:12px;line-height:1.5}
+details{font-size:12px;color:var(--sub)}
+summary{cursor:pointer}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button,select,input{font:inherit;font-size:12px;padding:5px 8px;border-radius:4px;border:1px solid var(--track);background:var(--bg);color:var(--text)}
 button{cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.sub{color:var(--sub);font-size:.8rem;line-height:1.4}
-.foot{margin:0;text-align:center}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
-.bar>div{height:100%;background:var(--accent);width:0}
-a{color:var(--accent)}
+a{color:var(--link)}
+.foot{text-align:center}
 </style>
 </head>
 <body>
 <main>
-<h1>Claude 利用制限リセット確認</h1>
-<p class="lead">セッション(5時間)と週間制限のリセットまでの残り時間を表示します。<span id="auto"></span></p>
+<div class="head"><span>Usage</span><span id="auto"></span></div>
 
-<details class="card">
-<summary>使い方</summary>
-<ol class="sub" style="margin:6px 0 0;padding-left:1.2em">
-<li>Claudeで最初のメッセージを送ったら「今、使い始めた」を押します。そこから5時間後がセッションのリセット目安です。</li>
-<li>週間制限は、claude.aiの設定 &gt; 使用状況に出るリセット日時を曜日と時刻で保存します。</li>
-<li>入力はお使いのブラウザ内だけに保存され、外部には送信されません。</li>
-</ol>
-</details>
-
-<section class="card">
-<h2>セッション制限(5時間) <span class="sub" id="sPct"></span></h2>
-<div class="big" id="sCount">--:--:--</div>
-<div class="sub" id="sInfo">最初のメッセージを送った時刻を記録してください。</div>
+<div class="panel">
+<div class="item">
+<div class="top"><span>Session (5hr)</span><b id="sPct">--%</b></div>
 <div class="bar"><div id="sBar"></div></div>
+<div class="sub" id="sInfo">Resets in --</div>
+</div>
+<div class="item">
+<div class="top"><span>Weekly (7 day)</span><b id="wPct">--%</b></div>
+<div class="bar"><div id="wBar"></div></div>
+<div class="sub" id="wInfo">Resets in --</div>
+</div>
+</div>
+
+<details>
+<summary>手動設定(自動取得できないとき)</summary>
 <div class="row">
-<button class="primary" id="sNow">今、使い始めた</button>
+<button id="sNow">セッション今開始</button>
 <input type="datetime-local" id="sInput">
-<button id="sSet">この時刻で設定</button>
+<button id="sSet">設定</button>
 <button id="sClear">クリア</button>
 </div>
-</section>
-
-<section class="card">
-<h2>週間制限 <span class="sub" id="wPct"></span></h2>
-<div class="big" id="wCount">--日 --:--:--</div>
-<div class="sub" id="wInfo">リセットの曜日と時刻を設定してください(claude.aiの設定 > 使用状況で確認できます)。</div>
-<div class="bar"><div id="wBar"></div></div>
 <div class="row">
 <select id="wDay"><option value="0">日</option><option value="1">月</option><option value="2">火</option><option value="3">水</option><option value="4">木</option><option value="5">金</option><option value="6">土</option></select>
 <input type="time" id="wTime" value="09:00">
-<button class="primary" id="wSet">保存</button>
+<button id="wSet">週間リセット保存</button>
 </div>
-</section>
+</details>
 
-<p class="sub foot">公式の使用状況: <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">claude.ai/settings/usage</a>。このサイトは手入力した時刻からの目安表示で、実際の残量は公式画面が正です。</p>
-<p class="sub foot">作者: 小川祐介 / <a href="https://oyusuke0603.github.io/links/" target="_blank" rel="noopener">リンク集</a></p>
+<p class="sub foot">Claude Codeのステータスから自動更新 / 公式: <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">claude.ai/settings/usage</a><br>作者: 小川祐介 / <a href="https://oyusuke0603.github.io/links/" target="_blank" rel="noopener">リンク集</a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -77,8 +69,9 @@ const ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const sv=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const p2=n=>String(n).padStart(2,'0');
 const fmt=d=>`${d.getMonth()+1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
-const hms=ms=>{const s=Math.floor(ms/1000);return `${p2(Math.floor(s/3600))}:${p2(Math.floor(s%3600/60))}:${p2(s%60)}`};
 const toLocal=t=>{const d=new Date(t);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const left=ms=>{const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m}m`};
+const setBar=(id,p)=>{const b=$(id);b.style.width=Math.min(100,p)+'%';b.className=p>=80?'warn':''};
 
 $('sNow').onclick=()=>{sv('start',Date.now());tick()};
 $('sSet').onclick=()=>{const t=new Date($('sInput').value).getTime();if(!isNaN(t)){sv('start',t);tick()}};
@@ -94,27 +87,28 @@ function nextWeekly(now){
   return d.getTime();
 }
 let A=null;
-fetch('usage.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{A=j;if(j)$('auto').textContent=` 自動取得: ${fmt(new Date(j.updated_at*1000))} 時点`;tick()}).catch(()=>{});
+fetch('usage.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{A=j;if(j)$('auto').textContent=`updated ${fmt(new Date(j.updated_at*1000))}`;tick()}).catch(()=>{});
 function tick(){
   const now=Date.now();
-  const af=A&&A.five_hour&&A.five_hour.resets_at*1000>now?A.five_hour:null, aw=A&&A.seven_day&&A.seven_day.resets_at*1000>now?A.seven_day:null;
-  $('sPct').textContent=af?`使用 ${Math.round(af.used_percentage)}%`:'';
-  $('wPct').textContent=aw?`使用 ${Math.round(aw.used_percentage)}%`:'';
+  const af=A&&A.five_hour&&A.five_hour.resets_at*1000>now?A.five_hour:null;
+  const aw=A&&A.seven_day&&A.seven_day.resets_at*1000>now?A.seven_day:null;
+  // session
   const st=af?af.resets_at*1000-S5:+ld('start');
-  if(st){
-    const end=st+S5, left=end-now;
-    if(left>0){$('sCount').textContent=hms(left);$('sInfo').textContent=`開始 ${fmt(new Date(st))} → リセット ${fmt(new Date(end))}`;$('sBar').style.width=(100*(1-left/S5))+'%'}
-    else{$('sCount').textContent='リセット済み';$('sInfo').textContent=`${fmt(new Date(end))} にリセットされました。次に使い始めたら記録してください。`;$('sBar').style.width='100%'}
-  }else{$('sCount').textContent='--:--:--';$('sInfo').textContent='最初のメッセージを送った時刻を記録してください。';$('sBar').style.width='0'}
-  if(aw||ld('wday')!=null){
-    const end=aw?aw.resets_at*1000:nextWeekly(now), left=end-now, d=Math.floor(left/86400e3);
-    $('wCount').textContent=`${d}日 ${hms(left%86400e3)}`;
-    $('wInfo').textContent=`次のリセット ${fmt(new Date(end))}`;
-    $('wBar').style.width=(100*(1-left/W7))+'%';
-  }
+  if(af){$('sPct').textContent=Math.round(af.used_percentage)+'%';setBar('sBar',af.used_percentage)}
+  else{$('sPct').textContent='--%';setBar('sBar',0)}
+  if(st){const end=st+S5,l=end-now;
+    if(l>0){$('sInfo').textContent=`Resets in ${left(l)} (${fmt(new Date(end))})`;if(!af)setBar('sBar',100*(1-l/S5))}
+    else $('sInfo').textContent='Reset済み。次に使い始めたら更新されます'}
+  else $('sInfo').textContent='Resets in --';
+  // weekly
+  if(aw){$('wPct').textContent=Math.round(aw.used_percentage)+'%';setBar('wBar',aw.used_percentage)}
+  else{$('wPct').textContent='--%';setBar('wBar',0)}
+  if(aw||ld('wday')!=null){const end=aw?aw.resets_at*1000:nextWeekly(now),l=end-now;
+    $('wInfo').textContent=`Resets in ${left(l)} (${fmt(new Date(end))})`;if(!aw)setBar('wBar',100*(1-l/W7))}
+  else $('wInfo').textContent='Resets in --';
 }
 $('sInput').value=toLocal(Date.now());
-tick();setInterval(tick,1000);
+tick();setInterval(tick,30000);
 </script>
 </body>
 </html>
